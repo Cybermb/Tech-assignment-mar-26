@@ -25,14 +25,14 @@ In case of concurrency, where two users try to book the last spot, the simplest 
 
 ## Workshops
 
-The Workshop table is used to store general information and the participant list. Date and price fields are used to calculate the refund amount for a participant in case of cancellation. Limit is used to set the maximum number of participants at a given workshop. The currency field is probably not necessary in this case; however, in a real system, when working with pricing and refunds, a currency field is almost always used.
+The Workshop table is used to store general information and the participant list. Date and price fields are used to calculate the refund amount for a participant in case of cancellation. Price is in cents and will be divided by 100 by the application. Limit is used to set the maximum number of participants at a given workshop. The currency field is probably not necessary in this case; however, in a real system, when working with pricing and refunds, a currency field is almost always used.
 
 ### Fields
 
 - ID - UUID
 - Name - string
 - Date - ISO date
-- Price - float
+- Price cents - integer
 - Currency - string (default NOK)
 - Limit - integer (default 30)
 - Participants - Participants ID relation
