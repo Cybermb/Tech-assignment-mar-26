@@ -37,13 +37,21 @@ model Participant {
   waitlists         Waitlist[]
 }
 
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  PARTIAL_REFUND
+  FULL_REFUND
+}
+
 model Payment {
-  id                  String      @id @default(uuid())
-  amountCents         Int         @map("amount_cents")
-  refundedAmountCents Int         @default(0) @map("refunded_amount_cents")
+  id                  String        @id @default(uuid())
+  amountCents         Int           @map("amount_cents")
+  refundedAmountCents Int           @default(0) @map("refunded_amount_cents")
   workshops           Workshop[]
-  participant         Participant @relation(fields: [participantId], references: [id])
-  participantId       String      @map("participant_id")
+  participant         Participant   @relation(fields: [participantId], references: [id])
+  participantId       String        @map("participant_id")
+  status              PaymentStatus @default(PENDING)
 }
 
 model Waitlist {
