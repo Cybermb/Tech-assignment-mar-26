@@ -11,7 +11,8 @@
     "prisma:generate": "bun --bun run prisma generate",
     "prisma:migrate": "bun --bun run prisma migrate dev",
     "prisma:studio": "bun --bun run prisma studio",
-    "setup": "bun install && bun run prisma:generate"
+    "setup": "bun install && bun run prisma:generate",
+    "test": "bun test"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
+    "@types/bun": "^1.3.10",
     "@types/node": "^25.5.0",
     "prisma": "^7.5.0",
     "typescript": "^5.9.3"

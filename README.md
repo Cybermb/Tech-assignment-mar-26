@@ -9,6 +9,10 @@
 
 Start application with `bun start`
 
+## Running tests
+
+Run tests with `bun test`
+
 # Hjemmeoppgave: Konferansepåmeldingssystem
 
 ## Om oppgaven

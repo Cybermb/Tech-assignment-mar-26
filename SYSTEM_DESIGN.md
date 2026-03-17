@@ -2,7 +2,7 @@
 
 The requirements state that the main objective is to create a system that can manage conference bookings using an API. To store booking information, a database will be needed. The objective states that the system does not need a UI, payment processing, email, authentication, or Docker.
 
-Based on the scope, the application will be developed using TypeScript and its ecosystem libraries, and data will be stored in a PostgreSQL database. These technologies are chosen because I have the most expertise with them. The API will be created using the Hono framework, which is a fast and lightweight alternative to Express. To manage the database, Prisma ORM will be used, mainly to improve developer experience and save time. Tests will be written using Jest.
+Based on the scope, the application will be developed using TypeScript and its ecosystem libraries, and data will be stored in a PostgreSQL database. These technologies are chosen because I have the most expertise with them. The API will be created using the Hono framework, which is a fast and lightweight alternative to Express. To manage the database, Prisma ORM will be used, mainly to improve developer experience and save time. ~~Tests will be written using Jest.~~ Tests will be written using Bun testing.
 
 For mocking purposes, the database will be seeded with mock data, such as workshops and participants, to be ready to use and test the application.
 
@@ -36,6 +36,7 @@ The Workshop table is used to store general information and the participant list
 - Currency - string (default NOK)
 - Limit - integer (default 30)
 - Participants - Participants ID relation
+- Workshops - Workshops ID relation
 
 ## Participants
 
@@ -49,17 +50,22 @@ The Participant table is used to store general information about registered user
 - Company - string | null
 - Allergy notice - string | null
 - Payments - Payments ID relation
+- Workshops - Workshops ID relation
 
 ## Payments
 
-This table is used to track payments. Status field with 4 different options is used to track whether payment is still pending, completed, or refunded.
+This table is used to track payments. Status field with 4 different options is used to track whether payment is still pending, completed, or refunded. Adding additional fields to track paid and refunded amount
 
 - ID - UUID
+- Amount Cents - integer
+- Refund amount cents - integer
 - Status - Enum:
   - Pending
   - Completed
   - Partial refund
   - Full refund
+- Workshops - Workshops ID relation
+- Participant - Participant ID relation
 
 ## Waitlist
 
@@ -115,9 +121,5 @@ TBA
 - Start API. If database is empty it will be seeded with mock data
 
 # Using API
-
-TBA
-
-# Running tests
 
 TBA
