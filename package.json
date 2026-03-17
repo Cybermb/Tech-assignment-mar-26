@@ -10,6 +10,7 @@
     "start": "bun run build && bun dist/index.js",
     "prisma:generate": "bun --bun run prisma generate",
     "prisma:migrate": "bun --bun run prisma migrate dev",
+    "prisma:reset": "bun --bun run prisma migrate reset",
     "prisma:studio": "bun --bun run prisma studio",
     "setup": "bun install && bun run prisma:generate",
     "test": "bun test"
@@ -22,7 +23,8 @@
     "@prisma/adapter-libsql": "^7.5.0",
     "@prisma/client": "^7.5.0",
     "dotenv": "^17.3.1",
-    "hono": "^4.12.8"
+    "hono": "^4.12.8",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",

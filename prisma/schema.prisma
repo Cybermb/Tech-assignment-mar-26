@@ -30,8 +30,8 @@ model Participant {
   email             String     @unique
   mobile            String
   mobileCountryCode String     @map("mobile_country_code")
-  company           String
-  allergyNotice     String     @map("allergy_notice")
+  company           String?
+  allergyNotice     String?    @map("allergy_notice")
   workshops         Workshop[]
   payments          Payment[]
   waitlists         Waitlist[]
@@ -47,7 +47,7 @@ model Payment {
 }
 
 model Waitlist {
-  id            String      @id @default(uuid())
+  id            Int         @id @default(autoincrement())
   workshopId    String      @map("workshop_id")
   participantId String      @map("participant_id")
   workshop      Workshop    @relation(fields: [workshopId], references: [id])

@@ -60,20 +60,21 @@ This table is used to track payments. Status field with 4 different options is u
 - Amount Cents - integer
 - Refund amount cents - integer
 - Status - Enum:
-  - Pending
-  - Completed
-  - Partial refund
-  - Full refund
+    - Pending
+    - Completed
+    - Partial refund
+    - Full refund
 - Workshops - Workshops ID relation
 - Participant - Participant ID relation
 
 ## Waitlist
 
-This table is used to track users who are registered for a workshop that has been filled. In case of cancellation, a user with the lowest index will be automatically added to the participant list for a specific workshop.
+This table is used to track users who are registered for a workshop that has been filled. In case of cancellation, a user with the lowest index will be automatically added to the participant list for a specific workshop. Waitlist ID will be used as index, starting from 0 and auto incrementing with each creation.
 
-- Workshop ID - string
-- User ID - string
-- Index - integer
+- ID - integer (auto incremented)
+- Workshop ID - workshop reference
+- User ID - workshop reference
+- ~~Index - integer~~
 
 # API endpoints
 
