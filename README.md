@@ -1,3 +1,14 @@
+# Conference booking system
+
+## Installation
+
+1. Run installation script `bun run setup`
+2. Copy environment variables `cp .env.example .env`
+
+## Running application
+
+Start application with `bun start`
+
 # Hjemmeoppgave: Konferansepåmeldingssystem
 
 ## Om oppgaven
