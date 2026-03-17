@@ -11,3 +11,45 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+model Workshop {
+  id           String        @id @default(uuid())
+  name         String
+  date         DateTime
+  priceCents   Int           @map("price_cents")
+  currency     String        @default("NOK")
+  limit        Int           @default(30)
+  participants Participant[]
+  payments     Payment[]
+  waitlists    Waitlist[]
+}
+
+model Participant {
+  id                String     @id @default(uuid())
+  name              String
+  email             String     @unique
+  mobile            String
+  mobileCountryCode String     @map("mobile_country_code")
+  company           String
+  allergyNotice     String     @map("allergy_notice")
+  workshops         Workshop[]
+  payments          Payment[]
+  waitlists         Waitlist[]
+}
+
+model Payment {
+  id                  String      @id @default(uuid())
+  amountCents         Int         @map("amount_cents")
+  refundedAmountCents Int         @default(0) @map("refunded_amount_cents")
+  workshops           Workshop[]
+  participant         Participant @relation(fields: [participantId], references: [id])
+  participantId       String      @map("participant_id")
+}
+
+model Waitlist {
+  id            String      @id @default(uuid())
+  workshopId    String      @map("workshop_id")
+  participantId String      @map("participant_id")
+  workshop      Workshop    @relation(fields: [workshopId], references: [id])
+  participant   Participant @relation(fields: [participantId], references: [id])
+}
