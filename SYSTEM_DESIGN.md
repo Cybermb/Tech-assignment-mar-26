@@ -102,6 +102,8 @@ Input: User ID, Workshop ID
 
 Cancel user participation by removing the user from the workshop participant list. Then, trigger adding a participant from the waitlist. Issue a refund to the user based on the price and date of the workshop.
 
+Possible improvements: issue a full refund for a participant that has been in waiting list after workshop has been ended.
+
 ## Create workshop
 
 Input: Name, Date, Limit, Price
@@ -124,3 +126,11 @@ TBA
 # Using API
 
 TBA
+
+# Tests
+
+No need to waste time on generic tests like creating and getting users and workshops. Instead focus on tests that are important:
+
+- Workshop registration process - after user registration, successful and failed payment responses
+- Refund system - payment status should correct with partial and full refunds
+- Concurrency for last spot in workshop - 1000 users tries to book last spot at workshop
