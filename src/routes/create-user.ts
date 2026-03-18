@@ -24,5 +24,5 @@ createUser.post("/", async (c) => {
         )
 
     await db.participant.create({ data: input.data })
-    return c.json({ message: "User created" })
+    return c.json({ message: "User created", ...input.data })
 })

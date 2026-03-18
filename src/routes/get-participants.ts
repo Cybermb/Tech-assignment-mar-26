@@ -4,22 +4,11 @@ import z from "zod"
 
 export const getParticipants = new Hono()
 
-const createWorkshopSchema = z.object({
-    workshopId: z.string(),
-})
-
-getParticipants.post("/", async (c) => {
-    const body = await c.req.json()
-    const input = createWorkshopSchema.safeParse(body)
-
-    if (!input.success)
-        return c.json(
-            { message: "Invalid input", errors: input.error.message },
-            400,
-        )
+getParticipants.get("/:workshopId", async (c) => {
+    const workshopId = c.req.param("workshopId")
 
     const unmappedParticipants = await db.participant.findMany({
-        where: { id: input.data.workshopId },
+        where: { id: workshopId },
     })
 
     const participants = unmappedParticipants.map(({ name, email }) => ({

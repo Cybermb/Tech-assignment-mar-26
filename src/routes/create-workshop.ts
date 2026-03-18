@@ -6,9 +6,9 @@ export const createWorkshop = new Hono()
 
 const createWorkshopSchema = z.object({
     name: z.string(),
-    date: z.date(),
+    date: z.iso.datetime({ offset: true }),
     priceCents: z.int(),
-    currency: z.string(),
+    currency: z.string().optional(),
     limit: z.int().optional(),
 })
 
@@ -23,5 +23,5 @@ createWorkshop.post("/", async (c) => {
         )
 
     await db.workshop.create({ data: input.data })
-    return c.json({ message: "Workshop created" })
+    return c.json({ message: "Workshop created", ...input.data })
 })
