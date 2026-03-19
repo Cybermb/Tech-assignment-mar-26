@@ -2,7 +2,7 @@
 
 The requirements state that the main objective is to create a system that can manage conference bookings using an API. To store booking information, a database will be needed. The objective states that the system does not need a UI, payment processing, email, authentication, or Docker.
 
-Based on the scope, the application will be developed using TypeScript and its ecosystem libraries, and data will be stored in a PostgreSQL database. These technologies are chosen because I have the most expertise with them. The API will be created using the Hono framework, which is a fast and lightweight alternative to Express. To manage the database, Prisma ORM will be used, mainly to improve developer experience and save time. ~~Tests will be written using Jest.~~ Tests will be written using Bun testing.
+Based on the scope, the application will be developed using TypeScript and its ecosystem libraries, and data will be stored in a ~~PostgreSQL~~ SQLite database. These technologies are chosen because I have the most expertise with them. The API will be created using the Hono framework, which is a fast and lightweight alternative to Express. To manage the database, Prisma ORM will be used, mainly to improve developer experience and save time. ~~Tests will be written using Jest.~~ Tests will be written using Bun testing.
 
 For mocking purposes, the database will be seeded with mock data, such as workshops and participants, to be ready to use and test the application.
 
@@ -72,8 +72,8 @@ This table is used to track payments. Status field with 4 different options is u
 This table is used to track users who are registered for a workshop that has been filled. In case of cancellation, a user with the lowest index will be automatically added to the participant list for a specific workshop. Waitlist ID will be used as index, starting from 0 and auto incrementing with each creation.
 
 - ID - integer (auto incremented)
-- Workshop ID - workshop reference
-- User ID - workshop reference
+- Workshop - workshop reference
+- User - user reference
 - ~~Index - integer~~
 
 # API endpoints
@@ -88,11 +88,13 @@ We create a user with their personal details. It can then be used to register fo
 
 Input - User ID, workshop IDs
 
-Register user by adding to the participant list. If the workshop is full, the user is added to the waitlist instead. Maximum 3 workshops at a time. If the user is already registered for a given workshop, then that workshop will be ignored and the user will be notified.
+When registering user, a payment is created, which must be successfully completed before anything else happens. Maximum 3 workshops at a time.
+
+~~Register user by adding to the participant list. If the workshop is full, the user is added to the waitlist instead. If the user is already registered for a given workshop, then that workshop will be ignored and the user will be notified.~~
 
 ## Complete payment
 
-Mock payment processor response and complete payment with status as input
+Mock payment processor response and complete payment with status as input. When payment is completed, participant is then added to waitlist. After that, a waitlist processor is triggered. If there is available space for a given workshop, then first user in line gets moved to workshops participant lists and removed from waitlist. Otherwise user stays in waitlist. This ensures there is no concurrency issues.
 
 Input: Payment ID, success (Boolean)
 
@@ -114,23 +116,15 @@ Input: Workshop ID
 
 Get a list of participants with name and email properties for a specific workshop.
 
-# Initial setup
-
-TBA
-
-- Install dependencies
-- Start database
-- Generate database
-- Start API. If database is empty it will be seeded with mock data
-
-# Using API
-
-TBA
-
 # Tests
 
 No need to waste time on generic tests like creating and getting users and workshops. Instead focus on tests that are important:
 
-- Workshop registration process - after user registration, successful and failed payment responses
+- Workshop registration process - after user registration, successful payment response. User should not be able to register for same workshops
 - Refund system - payment status should correct with partial and full refunds
 - Concurrency for last spot in workshop - 1000 users tries to book last spot at workshop
+
+# Scalability
+
+System is designed to be as simple as possible with no architecture overhead.
+In case of massive user growth, some important changes should be made. To ensure system can scale, first we should implement a standalone Postgres database. In addition, an event queue system should be implemented, where registration process logic should be ran in queue worker to ensure multiple API instances do not compete for in user registration concurrency.
