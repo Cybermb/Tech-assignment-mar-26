@@ -4,10 +4,10 @@ import z from "zod"
 
 export const createUser = new Hono()
 
-const createUserSchema = z.object({
+export const createUserSchema = z.object({
     name: z.string(),
     email: z.email(),
-    mobile: z.number().transform((val) => val.toString()),
+    mobile: z.number(),
     mobileCountryCode: z.string(),
     company: z.string().optional(),
     allergyNotice: z.string().optional(),
@@ -23,6 +23,8 @@ createUser.post("/", async (c) => {
             400,
         )
 
-    await db.participant.create({ data: input.data })
+    await db.participant.create({
+        data: { ...input.data, mobile: input.data.mobile.toString() },
+    })
     return c.json({ message: "User created", ...input.data })
 })

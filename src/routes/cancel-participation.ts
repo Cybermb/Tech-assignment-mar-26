@@ -21,24 +21,20 @@ cancelParticipation.post("/", async (c) => {
         )
 
     // result should be unique since a user can only register once for a workshop
-    const payment = await db.payment
-        .findFirstOrThrow({
-            where: {
-                participantId: input.data.userId,
-                workshops: {
-                    some: { id: input.data.workshopId },
-                },
+    const payment = await db.payment.findFirst({
+        where: {
+            participantId: input.data.userId,
+            workshops: {
+                some: { id: input.data.workshopId },
             },
-        })
-        .catch(() => {
-            console.error(
-                "Error finding payment for user",
-                input.data.userId,
-                "and workshop",
-                input.data.workshopId,
-            )
-            throw new Error("Failed to find payment for cancellation")
-        })
+        },
+    })
+
+    if (!payment)
+        return c.json(
+            { message: "No payment found for user and workshop combination" },
+            404,
+        )
 
     // get refund amount
     const refund = await computeRefund(input.data.workshopId)

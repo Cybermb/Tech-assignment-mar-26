@@ -6,13 +6,13 @@ export const processRegistration = async (
 ): Promise<void> => {
     // find the first participant in the waitlist for the given workshop id
     // order by id to ensure first come first serve
-    const result = await db.waitlist.findFirstOrThrow({
+    const result = await db.waitlist.findFirst({
         where: { workshopId },
         orderBy: { id: "asc" },
-        select: { participant: { select: { id: true } } },
+        select: { participant: {}, workshop: {} },
     })
 
-    const participantId = result.participant.id
+    const participantId = result?.participant.id
 
     // end process if no participant is found in the waitlist
     if (!participantId) return
@@ -44,7 +44,4 @@ export const processRegistration = async (
             isolationLevel: "Serializable",
         },
     )
-
-    // on transaction success repeat the process
-    return processRegistration(workshopId)
 }

@@ -19,6 +19,22 @@ registerWorkshop.post("/", async (c) => {
             400,
         )
 
+    const existingPayments = await db.payment.findMany({
+        where: {
+            participantId: input.data.userId,
+            workshops: {
+                some: { id: { in: input.data.workshopIds } },
+            },
+        },
+        select: { workshops: true },
+    })
+
+    if (existingPayments.length > 0)
+        return c.json(
+            { message: "User already registered for one or more workshops" },
+            409,
+        )
+
     await db.payment.create({
         data: {
             participantId: input.data.userId,
