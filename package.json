@@ -10,9 +10,10 @@
     "start": "bun run build && bun dist/index.js",
     "prisma:generate": "bun --bun run prisma generate",
     "prisma:migrate": "bun --bun run prisma migrate dev",
+    "prisma:push": "bun --bun run prisma db push",
     "prisma:reset": "bun --bun run prisma migrate reset",
     "prisma:studio": "bun --bun run prisma studio",
-    "setup": "bun install && bun run prisma:generate",
+    "setup": "bun install && bun run prisma:generate && bun run prisma:push",
     "test": "bun test"
   },
   "keywords": [],
