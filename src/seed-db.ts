@@ -3,13 +3,14 @@ import { db } from "./lib/db"
 const DAY_TS = 1000 * 60 * 60 * 24
 
 export const seedDb = async () => {
+    if (process.env.NODE_ENV !== "development") return
     await seedWorkshops()
     await seedParticipants()
 }
 
 const seedWorkshops = async () => {
     const workshopCount = await db.workshop.count()
-    if (!workshopCount) return
+    if (workshopCount) return
 
     const now = Date.now()
 
@@ -43,7 +44,7 @@ const seedWorkshops = async () => {
 
 const seedParticipants = async () => {
     const participantCount = await db.participant.count()
-    if (!participantCount) return
+    if (participantCount) return
 
     db.participant.createMany({
         data: [
