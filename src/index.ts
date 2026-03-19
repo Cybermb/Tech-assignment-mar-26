@@ -7,29 +7,24 @@ import { completePayment } from "./routes/complete-payment"
 import { registerWorkshop } from "./routes/register-workshop"
 import { seedDb } from "./seed-db"
 
-const app = new Hono()
-
 await seedDb()
 
-app.get("/", (c) => {
-    return c.json({ message: "Hello from Hono!" })
-})
+const app = new Hono()
+    .route("/create-user", createUser)
+    .route("/create-workshop", createWorkshop)
+    .route("/get-participants", getParticipants)
+    .route("/cancel-participation", cancelParticipation)
+    .route("/complete-payment", completePayment)
+    .route("/register-workshop", registerWorkshop)
 
-app.route("/create-user", createUser)
-app.route("/create-workshop", createWorkshop)
-app.route("/get-participants", getParticipants)
-app.route("/cancel-participation", cancelParticipation)
-app.route("/complete-payment", completePayment)
-app.route("/register-workshop", registerWorkshop)
+    // handling unexpected errors
+    .onError((err, c) => {
+        console.error("Caught an error:", err.message)
 
-// handling unexpected errors
-app.onError((err, c) => {
-    console.error("Caught an error:", err.message)
+        // Log the full error for debugging
+        console.error(err)
 
-    // Log the full error for debugging
-    console.error(err)
-
-    return c.json({ message: "Something went wrong" }, 500)
-})
+        return c.json({ message: "Something went wrong" }, 500)
+    })
 
 export default app
