@@ -140,14 +140,6 @@ En teknologikonferanse håndterer påmeldinger manuelt via regneark. Det fører 
 - Web-UI — API er nok
 - Docker — kjøreinstruksjoner holder
 
-## Tidsramme
-
-Maks **4–5 kvelder**. Vi vil heller se et gjennomtenkt delsett enn en hastet komplett løsning. Bruk designdokumentet til å beskrive det du ikke rakk.
-
-## Spørsmål?
-
-Lag en issue i repoet eller send e-post til peder@anteo.no.
-
 ---
 
 Lykke til!
